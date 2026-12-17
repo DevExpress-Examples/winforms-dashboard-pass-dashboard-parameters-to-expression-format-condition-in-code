@@ -4,12 +4,11 @@
   <DataSources>
     <SqlDataSource ComponentName="dashboardSqlDataSource1">
       <Name>SQL Data Source 1</Name>
-      <Connection Name="nwindConnection" ProviderKey="Access97">
+      <Connection Name="nwindConnection" ProviderKey="SQLite">
         <Parameters>
-          <Parameter Name="database" Value="..\..\Data\nwind.mdb" />
+          <Parameter Name="database" Value="..\..\Data\nwind.db" />
           <Parameter Name="read only" Value="1" />
           <Parameter Name="generateConnectionHelper" Value="false" />
-          <Parameter Name="userid" Value="" />
           <Parameter Name="password" Value="" />
         </Parameters>
       </Connection>
@@ -25,8 +24,8 @@
           <Column Name="UnitPrice" />
           <Column Name="Quantity" />
           <Column Name="Discount" />
-          <Column Name="Extended Price" />
-          <Column Name="Sales Person" />
+          <Column Name="ExtendedPrice" />
+          <Column Name="FullName" />
         </Table>
       </Query>
       <ResultSchema>
@@ -42,8 +41,8 @@
             <Field Name="UnitPrice" Type="Decimal" />
             <Field Name="Quantity" Type="Int16" />
             <Field Name="Discount" Type="Single" />
-            <Field Name="Extended Price" Type="Decimal" />
-            <Field Name="Sales Person" Type="String" />
+            <Field Name="ExtendedPrice" Type="Decimal" />
+            <Field Name="FullName" Type="String" />
           </View>
         </DataSet>
       </ResultSchema>
@@ -52,8 +51,8 @@
   <Items>
     <Grid ComponentName="gridDashboardItem1" Name="Grid 1" ShowCaption="false" DataSource="dashboardSqlDataSource1" DataMember="SalesPerson">
       <DataItems>
-        <Dimension DataMember="Sales Person" SortOrder="Descending" SortByMeasure="DataItem1" UniqueName="DataItem0" />
-        <Measure DataMember="Extended Price" Name="Extended Price" UniqueName="DataItem1" />
+        <Dimension DataMember="FullName" SortOrder="Descending" SortByMeasure="DataItem1" UniqueName="DataItem0" />
+        <Measure DataMember="ExtendedPrice" Name="ExtendedPrice" UniqueName="DataItem1" />
       </DataItems>
       <GridColumns>
         <GridDimensionColumn>
